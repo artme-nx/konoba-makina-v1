@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konoba Makina — Vodice</title>
+<meta name="description" content="Konoba Makina, Vodice — peka ispod željezne peke, dalmatinski pršut, mlada janjetina, riba s gradela i plodovi mora. Miris ognjišta i mora.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-base:#F5F1E8;
+    --bg-dark:#15110D;
+    --text:#2C2C2C;
+    --accent:#B5784A;
+    --accent2:#9B5A2E;
+    --sage:#6B7B5E;
+    --mid:#9C8C7C;
+    --cream-dim:#E7DFCF;
+    --font-display:'Cormorant Garamond', Georgia, serif;
+    --font-body:'DM Sans', system-ui, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    background:var(--bg-base);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent);color:#fff}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.05;letter-spacing:.01em}
+  .italic{font-style:italic}
+
+  .wrap{width:min(1240px,90vw);margin-inline:auto}
+  .eyebrow{
+    font-family:var(--font-body);
+    text-transform:uppercase;
+    font-size:11px;
+    letter-spacing:.22em;
+    color:var(--accent2);
+    font-weight:500;
+  }
+  .eyebrow.light{color:var(--accent)}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:fixed;top:0;left:0;width:100%;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px clamp(20px,5vw,56px);
+    transition:background .5s ease, padding .5s ease, box-shadow .5s ease;
+  }
+  header.scrolled{
+    background:rgba(21,17,13,.92);
+    backdrop-filter:blur(10px);
+    padding-top:14px;padding-bottom:14px;
+    box-shadow:0 1px 0 rgba(181,120,74,.18);
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-size:26px;letter-spacing:.02em;color:#fff;
+    line-height:1;
+  }
+  .logo small{display:block;font-family:var(--font-body);font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+  nav.center{display:flex;gap:34px}
+  nav.center a{
+    text-transform:uppercase;font-size:11px;letter-spacing:.15em;color:#EDE6D8;
+    font-weight:500;position:relative;padding:4px 0;
+  }
+  nav.center a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .35s ease}
+  nav.center a:hover::after{width:100%}
+  .btn-res{
+    background:var(--accent);color:#fff;
+    text-transform:uppercase;font-size:11px;letter-spacing:.15em;font-weight:500;
+    padding:13px 22px;border-radius:2px;transition:background .35s ease, transform .35s ease;
+    white-space:nowrap;
+  }
+  .btn-res:hover{background:var(--accent2);transform:translateY(-1px)}
+  .header-right{display:flex;align-items:center;gap:22px}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;width:30px;height:22px;justify-content:center;z-index:120}
+  .burger span{display:block;height:1.5px;width:100%;background:#fff;transition:.35s}
+
+  /* ---------- MOBILE MENU ---------- */
+  .mobile-menu{
+    position:fixed;inset:0;background:var(--bg-dark);z-index:110;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;
+    opacity:0;pointer-events:none;transition:opacity .5s ease;
+  }
+  .mobile-menu.open{opacity:1;pointer-events:all}
+  .mobile-menu a{font-family:var(--font-display);font-size:34px;color:#EDE6D8;font-style:italic}
+  .mobile-menu .btn-res{font-family:var(--font-body);font-style:normal;font-size:12px;margin-top:10px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .hero-bg{position:absolute;inset:-2% ;width:104%;height:104%;}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) brightness(.62)}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(120% 90% at 50% 40%, rgba(21,17,13,.15), rgba(21,17,13,.78) 90%),
+    linear-gradient(to bottom, rgba(21,17,13,.55), rgba(21,17,13,.2) 35%, rgba(21,17,13,.85));}
+  .hero-content{position:relative;z-index:2;text-align:center;color:#fff;padding:0 24px;max-width:980px}
+  .hero-content .eyebrow{color:var(--accent);margin-bottom:26px;display:block}
+  .hero h1{
+    font-size:clamp(56px,8vw,96px);font-weight:400;color:#FBF7EE;
+  }
+  .hero h1 .italic{color:#fff}
+  .hero-sub{
+    margin-top:30px;font-size:clamp(15px,2vw,18px);color:#E2D9C8;
+    max-width:620px;margin-inline:auto;line-height:1.7;letter-spacing:.01em;
+  }
+  .hero-cta{margin-top:42px;display:inline-flex;gap:18px;flex-wrap:wrap;justify-content:center}
+  .scroll-ind{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);z-index:3;color:#E2D9C8;
+    font-size:10px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .scroll-ind .line{width:1px;height:46px;background:linear-gradient(var(--accent),transparent);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3;transform:scaleY(.7)}50%{opacity:1;transform:scaleY(1)}}
+
+  .word{display:inline-block;overflow:hidden;vertical-align:top}
+  .word .word-inner{display:inline-block;will-change:transform}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative}
+  .pad{padding:clamp(80px,12vw,150px) 0}
+  .dark{background:var(--bg-dark);color:#EDE6D8}
+  .dark h2,.dark h3{color:#FBF7EE}
+
+  .reveal{opacity:0;transform:translateY(24px)}
+
+  /* O NAMA */
+  .onama{text-align:center}
+  .onama .eyebrow{display:block;margin-bottom:30px}
+  .onama p{
+    font-family:var(--font-display);font-size:clamp(26px,3.6vw,40px);line-height:1.34;
+    max-width:780px;margin-inline:auto;color:#F4EEE0;font-weight:400;
+  }
+  .onama p .accentword{color:var(--accent);font-style:italic}
+  .rule{width:54px;height:1px;background:var(--accent);margin:40px auto 0}
+
+  /* PEKA SIGNATURE */
+  .peka{background:var(--bg-dark);color:#EDE6D8;overflow:hidden}
+  .peka-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+  .peka-text .eyebrow{display:block;margin-bottom:22px}
+  .peka-text h2{font-size:clamp(40px,5.5vw,72px);margin-bottom:24px}
+  .peka-text h2 .italic{color:var(--accent)}
+  .peka-text p{color:#CFC6B5;font-size:17px;margin-bottom:20px;max-width:46ch}
+  .peka-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .peka-tags span{border:1px solid rgba(181,120,74,.4);color:var(--accent);font-size:11px;text-transform:uppercase;letter-spacing:.12em;padding:8px 14px;border-radius:2px}
+  .peka-note{margin-top:30px;font-style:italic;font-family:var(--font-display);font-size:20px;color:var(--mid)}
+  .peka-img{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:4/5}
+  .peka-img img{width:100%;height:100%;object-fit:cover;filter:sepia(.18) saturate(.95) contrast(1.05) brightness(.92)}
+  .peka-img .glow{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 80%, rgba(181,120,74,.35), transparent 70%);mix-blend-mode:screen;pointer-events:none}
+
+  /* MENU */
+  .menu-head{text-align:center;margin-bottom:clamp(50px,7vw,80px)}
+  .menu-head .eyebrow{display:block;margin-bottom:18px}
+  .menu-head h2{font-size:clamp(42px,6vw,80px)}
+  .menu-head .italic{color:var(--accent)}
+  .menu-group{margin-bottom:clamp(48px,6vw,76px)}
+  .menu-group:last-child{margin-bottom:0}
+  .menu-group h3{
+    font-size:13px;font-family:var(--font-body);text-transform:uppercase;letter-spacing:.28em;
+    color:var(--accent2);margin-bottom:30px;text-align:center;font-weight:500;
+  }
+  .menu-list{max-width:780px;margin-inline:auto}
+  .menu-item{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:18px 0;border-top:1px solid rgba(44,44,44,.14)}
+  .menu-item:last-child{border-bottom:1px solid rgba(44,44,44,.14)}
+  .menu-item .name{font-family:var(--font-display);font-size:23px;color:var(--text);white-space:nowrap}
+  .menu-item .desc{color:var(--mid);font-size:15px;line-height:1.6;padding-top:5px}
+  .dark .menu-item{border-color:rgba(237,230,216,.12)}
+  .dark .menu-item .name{color:#F4EEE0}
+  .dark .menu-item .desc{color:#A99E8C}
+
+  /* PRICA / AMBIJENT split parallax */
+  .prica{position:relative;overflow:hidden;min-height:90vh;display:flex;align-items:center}
+  .prica-bg{position:absolute;inset:-12% 0;height:124%;width:100%;z-index:0}
+  .prica-bg img{width:100%;height:100%;object-fit:cover;filter:sepia(.22) brightness(.5) saturate(.95)}
+  .prica::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,13,.9) 0%,rgba(21,17,13,.62) 50%,rgba(21,17,13,.35) 100%);z-index:1}
+  .prica-content{position:relative;z-index:2;color:#EDE6D8;max-width:640px}
+  .prica-content .eyebrow{display:block;margin-bottom:24px;color:var(--accent)}
+  .prica-content h2{font-size:clamp(38px,5vw,66px);margin-bottom:26px;color:#FBF7EE}
+  .prica-content h2 .italic{color:var(--accent)}
+  .prica-content p{color:#D6CCBB;margin-bottom:18px;max-width:50ch}
+
+  /* GALERIJA */
+  .gal-head{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+  .gal-head .eyebrow{display:block;margin-bottom:16px}
+  .gal-head h2{font-size:clamp(38px,5vw,68px)}
+  .gal-head .italic{color:var(--accent)}
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+  .gallery figure{overflow:hidden;border-radius:2px;position:relative}
+  .gallery img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05) saturate(.9);transition:transform 1.1s cubic-bezier(.2,.8,.2,1), filter .6s ease}
+  .gallery figure:hover img{transform:scale(1.05);filter:sepia(.12) contrast(1.06) saturate(1)}
+  .g1{grid-column:span 5;aspect-ratio:4/5}
+  .g2{grid-column:span 7;aspect-ratio:16/11}
+  .g3{grid-column:span 4;aspect-ratio:1/1}
+  .g4{grid-column:span 4;aspect-ratio:1/1}
+  .g5{grid-column:span 4;aspect-ratio:1/1}
+
+  /* REZERVACIJE + RADNO VRIJEME */
+  .res-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+  .res-left .eyebrow{display:block;margin-bottom:22px;color:var(--accent)}
+  .res-left h2{font-size:clamp(38px,5vw,64px);margin-bottom:24px;color:#FBF7EE}
+  .res-left h2 .italic{color:var(--accent)}
+  .res-left p{color:#CFC6B5;margin-bottom:30px;max-width:46ch}
+  .res-contact{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .res-contact a{font-family:var(--font-display);font-size:30px;color:#FBF7EE;transition:color .3s}
+  .res-contact a:hover{color:var(--accent)}
+  .res-contact .sm{font-family:var(--font-body);font-size:13px;text-transform:uppercase;letter-spacing:.18em;color:var(--mid)}
+  .hours{border:1px solid rgba(237,230,216,.16);border-radius:3px;padding:clamp(30px,4vw,48px)}
+  .hours h3{font-family:var(--font-body);text-transform:uppercase;letter-spacing:.24em;font-size:12px;color:var(--accent2);margin-bottom:26px;font-weight:500}
+  .hours-row{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid rgba(237,230,216,.1);color:#D6CCBB;font-size:15px}
+  .hours-row:first-of-type{border-top:none}
+  .hours-row span:last-child{color:#FBF7EE}
+  .hours .res-cta{margin-top:30px;display:block;text-align:center;background:var(--accent);color:#fff;padding:15px;border-radius:2px;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:500;transition:background .35s}
+  .hours .res-cta:hover{background:var(--accent2)}
+
+  /* LOKACIJA */
+  .loc-head{text-align:center;margin-bottom:clamp(40px,5vw,60px)}
+  .loc-head .eyebrow{display:block;margin-bottom:16px}
+  .loc-head h2{font-size:clamp(36px,4.5vw,62px)}
+  .loc-head .italic{color:var(--accent)}
+  .loc-head p{color:var(--mid);margin-top:14px;font-size:16px}
+  .map-frame{border-radius:3px;overflow:hidden;border:1px solid rgba(44,44,44,.14)}
+  .map-frame iframe{width:100%;height:460px;border:0;display:block;filter:grayscale(.3) sepia(.12) contrast(1.02)}
+
+  /* FOOTER */
+  footer{background:var(--bg-dark);color:#CFC6B5;padding:clamp(60px,8vw,96px) 0 40px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+  .foot-logo{font-family:var(--font-display);font-size:34px;color:#fff;line-height:1}
+  .foot-logo small{display:block;font-family:var(--font-body);font-size:9px;letter-spacing:.35em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+  .foot-tag{font-family:var(--font-display);font-style:italic;font-size:20px;color:var(--mid);margin-top:22px;max-width:34ch}
+  footer h4{font-family:var(--font-body);text-transform:uppercase;letter-spacing:.22em;font-size:11px;color:var(--accent2);margin-bottom:18px;font-weight:500}
+  footer .fcol a,footer .fcol p{display:block;color:#D6CCBB;font-size:15px;margin-bottom:10px;transition:color .3s}
+  footer .fcol a:hover{color:var(--accent)}
+  .foot-bottom{border-top:1px solid rgba(237,230,216,.1);margin-top:56px;padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--mid);letter-spacing:.04em}
+
+  /* STICKY MOBILE BAR */
+  .mobile-bar{
+    position:fixed;left:0;bottom:0;width:100%;z-index:90;display:none;
+    background:rgba(21,17,13,.96);backdrop-filter:blur(8px);
+    padding:12px 16px;box-shadow:0 -1px 0 rgba(181,120,74,.2);
+  }
+  .mobile-bar a{display:block;background:var(--accent);color:#fff;text-align:center;padding:15px;border-radius:2px;
+    text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:500}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:1000px){
+    .peka-grid,.res-grid{grid-template-columns:1fr}
+    .peka-img{aspect-ratio:16/11;max-height:520px}
+  }
+  @media(max-width:860px){
+    nav.center{display:none}
+    .header-right .btn-res{display:none}
+    .burger{display:flex}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .g1,.g2,.g3,.g4,.g5{grid-column:span 1;aspect-ratio:4/5}
+    .foot-grid{grid-template-columns:1fr;gap:36px}
+    .mobile-bar{display:block}
+    body{padding-bottom:64px}
+    .prica::after{background:linear-gradient(180deg,rgba(21,17,13,.55),rgba(21,17,13,.9))}
+  }
+  @media(max-width:480px){
+    .menu-item{grid-template-columns:1fr;gap:4px}
+    .menu-item .name{white-space:normal}
+    .gallery{grid-template-columns:1fr}
+  }
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+    .reveal{opacity:1;transform:none}
+    .word .word-inner{transform:none !important}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#hero" class="logo">Makina<small>Konoba · Vodice</small></a>
+  <nav class="center">
+    <a href="#onama">O nama</a>
+    <a href="#peka">Peka</a>
+    <a href="#menu">Jelovnik</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#lokacija">Lokacija</a>
+  </nav>
+  <div class="header-right">
+    <a href="tel:+38522440015" class="btn-res">Rezerviraj stol</a>
+    <div class="burger" id="burger" aria-label="Izbornik"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#onama">O nama</a>
+  <a href="#peka">Peka</a>
+  <a href="#menu">Jelovnik</a>
+  <a href="#galerija">Galerija</a>
+  <a href="#lokacija">Lokacija</a>
+  <a href="tel:+38522440015" class="btn-res">Rezerviraj stol</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://loremflickr.com/1920/1280/peka,hearth,fire?lock=7011" alt="Peka ispod željezne peke na žaru ognjišta" fetchpriority="high">
+  </div>
+  <div class="hero-content">
+    <span class="eyebrow">Konoba Makina · Vodice · Dalmacija</span>
+    <h1 data-split><span class="italic">Ispod peke,</span> miris ognjišta i mora.</h1>
+    <p class="hero-sub">Dalmatinski okusi rođeni na žaru ognjišta — od kruha i pivca do oborite ribe i plodova mora ispod peke.</p>
+    <div class="hero-cta">
+      <a href="tel:+38522440015" class="btn-res">Rezerviraj stol</a>
+    </div>
+  </div>
+  <div class="scroll-ind"><span>Otkrijte</span><span class="line"></span></div>
+</section>
+
+<!-- O NAMA -->
+<section class="dark pad onama" id="onama">
+  <div class="wrap">
+    <span class="eyebrow light reveal">Naša priča</span>
+    <p class="reveal">Konoba Makina nastala je iz vizije novog života uz more — <span class="accentword">uzgojiti koze, raditi sir, loviti ribu</span> i brati svježe plodove ove zemlje. Mala vodička konoba u kojoj se sve vraća izvoru: vatri, kamenu i moru.</p>
+    <div class="rule reveal"></div>
+  </div>
+</section>
+
+<!-- PEKA SIGNATURE -->
+<section class="peka pad" id="peka">
+  <div class="wrap peka-grid">
+    <div class="peka-text">
+      <span class="eyebrow light reveal">Potpis kuće</span>
+      <h2 class="reveal" data-split>Peka <span class="italic">„Makina"</span></h2>
+      <p class="reveal">Peka je pravo dalmatinsko iskustvo — miris ognjišta, veza s našim precima. Pod željeznom zvonastom pekom, polako, na žaru, jelo dobiva okus koji se ne može požuriti.</p>
+      <p class="reveal">Bilo da je to kruh, pivac, teletina ili plodovi mora — školjke, škampi i oborita riba ispod peke su gozba koja se pamti.</p>
+      <div class="peka-tags reveal">
+        <span>Kruh ispod peke</span>
+        <span>Pivac</span>
+        <span>Teletina</span>
+        <span>Hobotnica</span>
+        <span>Školjke &amp; škampi</span>
+        <span>Oborita riba</span>
+      </div>
+      <p class="peka-note reveal">Peku je najbolje naručiti unaprijed.</p>
+    </div>
+    <div class="peka-img reveal">
+      <img src="https://loremflickr.com/900/1120/fire,embers,hearth?lock=7022" alt="Žar i ugljen ognjišta ispod peke" loading="lazy">
+      <div class="glow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="pad" id="menu">
+  <div class="wrap">
+    <div class="menu-head">
+      <span class="eyebrow reveal">Jelovnik</span>
+      <h2 class="reveal" data-split>Više od pedeset jela <span class="italic">svaki dan</span></h2>
+    </div>
+
+    <div class="menu-group reveal">
+      <h3>Ispod peke</h3>
+      <div class="menu-list">
+        <div class="menu-item"><span class="name">Pivac ispod peke</span><span class="desc">Domaći pijetao, polako pečen na žaru s mladim krumpirom.</span></div>
+        <div class="menu-item"><span class="name">Teletina ispod peke</span><span class="desc">Mekana teletina ispod željezne peke, prožeta dimom ognjišta.</span></div>
+        <div class="menu-item"><span class="name">Hobotnica ispod peke</span><span class="desc">Hobotnica s krumpirom i maslinovim uljem, ispod peke.</span></div>
+        <div class="menu-item"><span class="name">Plodovi mora ispod peke</span><span class="desc">Školjke, škampi i oborita riba — gozba koja se pamti.</span></div>
+        <div class="menu-item"><span class="name">Kruh ispod peke</span><span class="desc">Domaći kruh pečen na žaru, miris ognjišta na stolu.</span></div>
+      </div>
+    </div>
+
+    <div class="menu-group reveal">
+      <h3>S gradela</h3>
+      <div class="menu-list">
+        <div class="menu-item"><span class="name">Oborita riba s gradela</span><span class="desc">Svježa riba na žaru, blitva i maslinovo ulje.</span></div>
+        <div class="menu-item"><span class="name">Lignje s gradela</span><span class="desc">Žarom pečene lignje — ili, po želji, ispod peke.</span></div>
+        <div class="menu-item"><span class="name">Mesni specijaliteti s roštilja</span><span class="desc">Odabir mesa s gradela, jednostavno i pošteno.</span></div>
+        <div class="menu-item"><span class="name">Škampi na buzaru</span><span class="desc">Jadranski škampi u umaku od bijelog vina i češnjaka.</span></div>
+      </div>
+    </div>
+
+    <div class="menu-group reveal">
+      <h3>Dalmatinski zalogaji</h3>
+      <div class="menu-list">
+        <div class="menu-item"><span class="name">Dalmatinski pršut</span><span class="desc">Sušen na buri, narezan tanko, uz ovčji sir.</span></div>
+        <div class="menu-item"><span class="name">Ovčji sir</span><span class="desc">Domaći sir s naših koza i ovaca, s maslinama.</span></div>
+        <div class="menu-item"><span class="name">Mlada janjetina</span><span class="desc">Mlada janjetina iz dalmatinske zagore.</span></div>
+        <div class="menu-item"><span class="name">Odojak</span><span class="desc">Hrskavi odojak, polako pečen na tradicionalan način.</span></div>
+        <div class="menu-item"><span class="name">Tjestenine &amp; rižoti</span><span class="desc">Domaća tjestenina i rižoti s plodovima mora.</span></div>
+        <div class="menu-item"><span class="name">Pizza</span><span class="desc">Pečena u krušnoj peći, za sve generacije.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICA / AMBIJENT -->
+<section class="prica" id="ambijent">
+  <div class="prica-bg"><img src="https://loremflickr.com/1600/1100/stone,village,fire?lock=7033" alt="Kameni ambijent konobe uz ognjište" loading="lazy"></div>
+  <div class="wrap prica-content">
+    <span class="eyebrow reveal">Ambijent</span>
+    <h2 class="reveal" data-split>Vatra, kamen <span class="italic">i more.</span></h2>
+    <p class="reveal">Ognjište je srce naše konobe. Oko njega se okupljaju gosti, dijeli kruh i priča — baš kao što su to činili naši preci.</p>
+    <p class="reveal">Vodice, Dalmacija. Mjesto gdje miris žara i soli zajedno žive, i gdje svaki obrok postaje uspomena.</p>
+  </div>
+</section>
+
+<!-- GALERIJA -->
+<section class="dark pad" id="galerija">
+  <div class="wrap">
+    <div class="gal-head">
+      <span class="eyebrow light reveal">Galerija</span>
+      <h2 class="reveal" data-split>Žar, more <span class="italic">i stol.</span></h2>
+    </div>
+    <div class="gallery">
+      <figure class="g1 reveal"><img src="https://loremflickr.com/800/1000/peka,hearth?lock=7041" alt="Peka na žaru" loading="lazy"></figure>
+      <figure class="g2 reveal"><img src="https://loremflickr.com/1100/760/seafood?lock=7042" alt="Plodovi mora" loading="lazy"></figure>
+      <figure class="g3 reveal"><img src="https://loremflickr.com/700/700/grilled,lamb?lock=7043" alt="Janjetina s žara" loading="lazy"></figure>
+      <figure class="g4 reveal"><img src="https://loremflickr.com/700/700/prosciutto,cheese?lock=7044" alt="Pršut i sir" loading="lazy"></figure>
+      <figure class="g5 reveal"><img src="https://loremflickr.com/700/700/fire,embers?lock=7045" alt="Žar ognjišta" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REZERVACIJE + RADNO VRIJEME -->
+<section class="dark pad" id="rezervacije" style="background:#100C09">
+  <div class="wrap res-grid">
+    <div class="res-left">
+      <span class="eyebrow light reveal">Rezervacije</span>
+      <h2 class="reveal" data-split>Pridružite se <span class="italic">našem stolu.</span></h2>
+      <p class="reveal">Za rezervaciju stola — i posebno za peku, koju je najbolje naručiti unaprijed — nazovite nas. Rado ćemo vam pripremiti vašu gozbu.</p>
+      <div class="res-contact reveal">
+        <span class="sm">Telefon</span>
+        <a href="tel:+38522440015">+385 22 440 015</a>
+        <span class="sm" style="margin-top:14px">E-mail</span>
+        <a href="mailto:makina.vodice@gmail.com" style="font-size:22px">makina.vodice@gmail.com</a>
+      </div>
+    </div>
+    <div class="hours reveal">
+      <h3>Radno vrijeme</h3>
+      <div class="hours-row"><span>Ponedjeljak – Petak</span><span>12:00 – 24:00</span></div>
+      <div class="hours-row"><span>Subota</span><span>12:00 – 24:00</span></div>
+      <div class="hours-row"><span>Nedjelja</span><span>12:00 – 24:00</span></div>
+      <div class="hours-row"><span>Peka</span><span>uz najavu</span></div>
+      <a href="tel:+38522440015" class="res-cta">Rezerviraj stol</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOKACIJA -->
+<section class="pad" id="lokacija">
+  <div class="wrap">
+    <div class="loc-head">
+      <span class="eyebrow reveal">Lokacija</span>
+      <h2 class="reveal" data-split>Ive Juričev Cote 20, <span class="italic">Vodice.</span></h2>
+      <p class="reveal">22211 Vodice, Dalmacija</p>
+    </div>
+    <div class="map-frame reveal">
+      <iframe
+        src="https://www.google.com/maps?q=Konoba%20Makina%20Vodice%20Ive%20Juri%C4%8Dev%20Cote%2020&output=embed"
+        loading="lazy" title="Konoba Makina Vodice — karta" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-logo">Konoba Makina<small>Vodice · Dalmacija</small></div>
+      <p class="foot-tag">Ispod peke, miris ognjišta i mora.</p>
+    </div>
+    <div class="fcol">
+      <h4>Kontakt</h4>
+      <a href="tel:+38522440015">+385 22 440 015</a>
+      <a href="mailto:makina.vodice@gmail.com">makina.vodice@gmail.com</a>
+      <p>Ive Juričev Cote 20<br>22211 Vodice</p>
+    </div>
+    <div class="fcol">
+      <h4>Posjetite</h4>
+      <a href="#peka">Peka Makina</a>
+      <a href="#menu">Jelovnik</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#lokacija">Lokacija</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Konoba Makina · Vodice</span>
+    <span>Riba iz mora. Sir s naših koza. Sve ostalo — priča.</span>
+  </div>
+</footer>
+
+<!-- STICKY MOBILE BAR -->
+<div class="mobile-bar"><a href="tel:+38522440015">Rezerviraj stol — +385 22 440 015</a></div>
+
+<!-- GSAP + ScrollTrigger + Lenis -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Header scroll state ---- */
+  const header = document.getElementById('header');
+  const onScrollHeader = () => header.classList.toggle('scrolled', window.scrollY > 60);
+  onScrollHeader();
+  window.addEventListener('scroll', onScrollHeader, {passive:true});
+
+  /* ---- Mobile menu ---- */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const toggleMenu = (force) => {
+    const open = force !== undefined ? force : !mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => toggleMenu());
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+
+  if (reduce) {
+    document.querySelectorAll('.reveal').forEach(el => el.style.opacity = 1);
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---- Lenis smooth scroll synced to gsap ticker ---- */
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(time => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  /* Smooth anchor scrolling */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const target = document.querySelector(id);
+        if (target) { e.preventDefault(); lenis.scrollTo(target, {offset:-10}); }
+      }
+    });
+  });
+
+  /* ---- Hero breathing scale 1.04 -> 1 ---- */
+  gsap.fromTo('.hero-bg', {scale:1.04}, {scale:1, duration:2.4, ease:'power2.out'});
+
+  /* Gentle hero parallax */
+  gsap.to('.hero-bg', {
+    yPercent: 14, ease:'none',
+    scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:1}
+  });
+
+  /* ---- SplitText word reveal (vanilla) ---- */
+  function splitWords(el){
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map(w =>
+      `<span class="word"><span class="word-inner">${w}</span></span>`
+    ).join(' ');
+  }
+  document.querySelectorAll('[data-split]').forEach(el => {
+    splitWords(el);
+    const inners = el.querySelectorAll('.word-inner');
+    const isHero = el.closest('.hero');
+    gsap.set(inners, {yPercent:115});
+    gsap.to(inners, {
+      yPercent:0, duration:0.9, ease:'power3.out', stagger:0.08,
+      scrollTrigger: isHero ? undefined : {trigger:el, start:'top 85%'},
+      delay: isHero ? 0.35 : 0
+    });
+  });
+
+  /* ---- Generic scroll fade+translate reveals ---- */
+  gsap.utils.toArray('.reveal').forEach(el => {
+    gsap.to(el, {
+      opacity:1, y:0, duration:0.85, ease:'power2.out',
+      scrollTrigger:{trigger:el, start:'top 88%'}
+    });
+  });
+
+  /* ---- Prica background parallax ---- */
+  gsap.to('.prica-bg', {
+    yPercent: 16, ease:'none',
+    scrollTrigger:{trigger:'.prica', start:'top bottom', end:'bottom top', scrub:1}
+  });
+
+  /* ---- Peka image gentle parallax ---- */
+  gsap.to('.peka-img img', {
+    yPercent: -8, ease:'none',
+    scrollTrigger:{trigger:'.peka', start:'top bottom', end:'bottom top', scrub:1.2}
+  });
+
+  ScrollTrigger.refresh();
+})();
+</script>
+</body>
+</html>
